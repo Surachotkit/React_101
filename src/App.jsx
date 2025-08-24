@@ -1,35 +1,43 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import InputGroup from "./components/InputGroup";
+import TodoList from "./components/TodoList";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [todoList, setTodoList] = useState([]);
+
+  const createTask = (task) => {
+    console.log("🚀 ~ createTask ~ task:", task);
+    const newTask = {
+      id: crypto.randomUUID(),
+      name: task,
+    };
+    console.log("🚀 ~ createTask ~ newTask:", newTask);
+    setTodoList((prev) => [...prev, newTask]); //prev = todoList เก่า || newTask = task ใหม่
+  };
+
+  const deleteTask = (id) => {
+    setTodoList((prev) => prev.filter((task) => task.id !== id)); // กรองเอา task ที่ id ไม่ตรงกับ id ที่ส่งมา => ลบ task นั้น
+  };
+
+  const updateTask = (id, editedTask) => {
+    setTodoList((prev) =>
+      prev.map((task) =>
+        task.id === id ? { ...task, name: editedTask } : task
+      )
+    );
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="min-h-screen flex flex-col items-center justify-center">
+      <div className="w-full max-w-[360px] p-4 md:px-0">
+        <h1 className="text-4xl font-semibold mb-2">Todo List</h1>
+        <InputGroup handleSubmit={createTask} />
+        <TodoList
+          todoList={todoList}
+          deleteTask={deleteTask}
+          updateTask={updateTask}
+        />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
-
-export default App
