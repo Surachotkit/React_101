@@ -3,26 +3,22 @@ import { FaEdit } from "react-icons/fa";
 import { FaTrash } from "react-icons/fa";
 
 export default function TodoItem({ id, name, handleAction }) {
-  console.log("zzzzz 🚀 ~ TodoItem ~ name:", name);
-  // edit
+
   const [isEditing, setIsEditing] = useState(false);
   const [editedTask, setEditedTask] = useState(name);
-  console.log("🚀 ~ TodoItem ~ editedTask:", editedTask);
 
   const handleSave = () => {
-    // ส่งข้อมูลที่แก้ไขกลับไปยังพาเรนต์
     handleAction("update", id, editedTask); // ส่งค่าใหม่ไป
     setIsEditing(false); // ปิดโหมดแก้ไข
   };
 
   return (
     <li className="h-10 px-3 border border-gray-200 rounded flex gap-2 items-center">
-      {/* appearance-none ซ่อนสไตล์เดิม */}
+      {/* appearance-none ซ่อน style checkbox เดิม */}
       <input
         type="checkbox"
         className="peer appearance-none  flex-none w-4 h-4 border border-gray-300 rounded-full checked:bg-teal-500 checked:border-transparent cursor-pointer"
       />
-      {/* ชื่อ item */}
       {/* peer-checked:line-through --> ขีดฆ่า */}
 
       {isEditing ? (

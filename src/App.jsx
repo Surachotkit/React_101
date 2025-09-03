@@ -6,12 +6,10 @@ export default function App() {
   const [todoList, setTodoList] = useState([]);
 
   const createTask = (task) => {
-    console.log("🚀 ~ createTask ~ task:", task);
     const newTask = {
       id: crypto.randomUUID(),
       name: task,
     };
-    console.log("🚀 ~ createTask ~ newTask:", newTask);
     setTodoList((prev) => [...prev, newTask]); //prev = todoList เก่า || newTask = task ใหม่
   };
 

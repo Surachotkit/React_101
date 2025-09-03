@@ -2,10 +2,8 @@ import React from "react";
 import TodoItem from "./TodoItem";
 
 export default function TodoList({ todoList, deleteTask, updateTask }) {
-  console.log("🚀 ~ TodoList ~ todoList:", todoList);
 
   const handleAction = (action, id, editedTask) => {
-    console.log("xxxxxx 🚀 ~ handleAction ~ editedTask:", action, editedTask);
     if (action === "update") {
       updateTask(id, editedTask);
     } else {
