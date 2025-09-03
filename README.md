@@ -1,12 +1,40 @@
-# React + Vite
+# React TodoList
+This project is a simple **TodoList** built with **React + Tailwind CSS**.  
+It allows you to add, edit, delete, and mark tasks as completed.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## ✨Features
+- Create new tasks
+- Edit existing tasks
+- Delete tasks
+- Mark tasks as completed
 
-Currently, two official plugins are available:
+## 🛠️ Tech Stack
+- [React](https://react.dev/) – JavaScript library for building user interfaces
+- [Tailwind CSS](https://tailwindcss.com/) – Utility-first CSS framework
+- [React Icons](https://react-icons.github.io/react-icons/) – Icon library for React
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🚀 Getting Started
+## Install dependencies
+```
+npm install
+```
+## Run the development server
+```
+npm run dev
+```
+## Open in your browser at:
+```
+http://localhost:3000
+```
+## 📁 Project Structure
+```
+react-101/
+├── src/
+│   ├── components/
+│   │   ├── InputGroup.jsx
+│   │   ├── TodoItem.jsx
+│   │   └── TodoList.jsx
+│   ├── App.jsx
+│   ├── style.css
+│   └── main.jsx
+```
